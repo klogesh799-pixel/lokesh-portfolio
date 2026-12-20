@@ -20,29 +20,29 @@ async function fetchBlogs(slug = null) {
     // Fetch a single blog post
     if (slug) {
         query = `*[
-            _type == "post" &&
-            slug.current == $slug
-        ][0] {
-            title,
-            "slug": slug.current,
-            excerpt,
-            category,
-            author,
-            "publishedAt": coalesce(publishedAt, _createdAt),
-            "coverImageUrl": coverImage.asset->url,
-            "coverImageAlt": coverImage.alt,
-            seoTitle,
-            seoDescription,
-            canonicalUrl,
-            noIndex,
-            body[] {
-                ...,
-                _type == "image" => {
-                    "imageUrl": asset->url,
-                    alt
-                }
-            }
-        }`;
+    _type == "post" &&
+    slug.current == $slug
+][0] {
+    title,
+    "slug": slug.current,
+    excerpt,
+    category,
+    author,
+    "publishedAt": coalesce(publishedAt, _createdAt),
+    "coverImageUrl": coverImage.asset->url,
+    "coverImageAlt": coverImage.alt,
+    seoTitle,
+    seoDescription,
+    canonicalUrl,
+    noIndex,
+    body[] {
+        ...,
+        _type == "image" => {
+            "imageUrl": asset->url,
+            alt
+        }
+    }
+}`;
     }
 
     // Fetch all published blog posts
