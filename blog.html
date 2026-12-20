@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog | Lokesh Kumar</title>
+    <meta name="description" content="Articles about data analytics, business analysis, technology and programming by Lokesh Kumar.">
+
+    <link rel="stylesheet" href="css/blog.css">
+    <script src="js/blog.js" defer></script>
+</head>
+<body>
+
+    <header class="blog-header">
+        <a href="index.html" class="brand">Lokesh Kumar<span>.</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="blog.html" class="active">Blog</a>
+        </nav>
+    </header>
+
+    <main class="blog-main">
+        <section class="blog-intro">
+            <span class="eyebrow">THOUGHTS & INSIGHTS</span>
+            <h1>My <span>Blog</span></h1>
+            <p>
+                Exploring data analytics, business analysis,
+                technology and lessons from my professional journey.
+            </p>
+        </section>
+
+        <section class="blog-grid" id="blog-container">
+            <p>Loading articles...</p>
+        </section>
+    </main>
+
+    <footer class="blog-footer">
+        © <span id="year"></span> Lokesh Kumar. All rights reserved.
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
